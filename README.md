@@ -29,9 +29,11 @@ The image includes QEMU Guest Agent and enables it at boot. You must also enable
 ## Initial Setup
 
 - System account: `root`
-- Default password: empty
+- Default password: `root`
 
-The image has an empty default root password. Use it only in an isolated environment for initial setup. After logging in, immediately set a strong password by running `passwd`. Do not expose the VM to untrusted networks until you have secured access. The installation script does not install or enable SSH, so use the virtualization platform's console.
+The image has default root password. Use it only in an isolated environment for initial setup. After logging in, immediately set a strong password by running `passwd`. Do not expose the VM to untrusted networks until you have secured access. ~~The installation script does not install or enable SSH, so use the virtualization platform's console.~~
+
+I've add the openssh service with root passwd login. DO CHENGE the password and openssh configuration after first boot.
 
 Once the VM has an IP address, open `http://<VM-IP>/` in a browser to complete Baikal's initial setup. The default hostname is `baikal`; if the client network supports mDNS, you can also use `http://baikal.local/`.
 
@@ -51,7 +53,7 @@ BAIKAL_HOSTNAME=calendar sh /mnt/shared/full_install.sh
 
 By default, the installation script downloads Baikal version `0.13.0` from the official Baikal GitHub Releases and configures Nginx, PHP-FPM, Avahi, and QEMU Guest Agent. After the build, open the VM's IP address or hostname in a browser to complete Baikal's initial setup.
 
-For day-to-day administration, SSH setup, and manual installation, see [Install and Manage Baikal](docs/manage_baikal.md).
+For day-to-day administration, ~~SSH setup~~ and manual installation, see [Install and Manage Baikal](docs/manage_baikal.md).
 
 `scripts/clean.sh` is only for cleaning the VM before creating an image. It removes temporary files and logs, fills the remaining free disk space, and then shuts down the VM. It also stops services; do not run it on a VM in regular use.
 
